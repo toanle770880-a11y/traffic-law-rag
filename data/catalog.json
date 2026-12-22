@@ -1,0 +1,44 @@
+[
+  {
+    "file": "luat36-2024-p1.pdf",
+    "so_hieu": "36/2024/QH15",
+    "ten": "Luật Trật tự, an toàn giao thông đường bộ",
+    "hieu_luc_tu": "2025-01-01",
+    "tinh_trang": "con_hieu_luc",
+    "sua_doi_goc": "",
+    "fix_spacing": true
+  },
+  {
+    "file": "luat36-2024-p2.pdf",
+    "so_hieu": "36/2024/QH15",
+    "ten": "Luật Trật tự, an toàn giao thông đường bộ",
+    "hieu_luc_tu": "2025-01-01",
+    "tinh_trang": "con_hieu_luc",
+    "sua_doi_goc": "",
+    "fix_spacing": true
+  },
+  {
+    "file": "168_2024.txt",
+    "so_hieu": "168/2024/NĐ-CP",
+    "ten": "Nghị định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm GPLX",
+    "hieu_luc_tu": "2025-01-01",
+    "tinh_trang": "con_hieu_luc",
+    "sua_doi_goc": ""
+  },
+  {
+    "file": "238_2026.pdf",
+    "so_hieu": "238/2026/NĐ-CP",
+    "ten": "Nghị định sửa đổi, bổ sung một số điều của Nghị định 168/2024/NĐ-CP",
+    "hieu_luc_tu": "2026-08-15",
+    "tinh_trang": "con_hieu_luc",
+    "sua_doi_goc": "168/2024/NĐ-CP"
+  },
+  {
+    "file": "336_2025.pdf",
+    "so_hieu": "336/2025/NĐ-CP",
+    "ten": "Nghị định quy định xử phạt vi phạm hành chính trong hoạt động đường bộ",
+    "hieu_luc_tu": "2026-03-01",
+    "tinh_trang": "con_hieu_luc",
+    "sua_doi_goc": ""
+  }
+]

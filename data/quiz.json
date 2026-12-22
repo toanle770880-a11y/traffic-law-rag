@@ -1,0 +1,98 @@
+[
+  {
+    "id": "q1",
+    "question": "Theo Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15, hành vi nào sau đây bị nghiêm cấm?",
+    "options": {
+      "A": "Điều khiển phương tiện mà trong máu hoặc hơi thở có nồng độ cồn",
+      "B": "Đi xe đúng tốc độ quy định",
+      "C": "Dừng xe đúng nơi quy định",
+      "D": "Bật tín hiệu trước khi chuyển hướng"
+    },
+    "answer": "A",
+    "explain": "Căn cứ: Điều 9 khoản 2 Luật 36/2024/QH15."
+  },
+  {
+    "id": "q2",
+    "question": "Người lái xe mô tô hai bánh, xe gắn máy chỉ được chở một người, trừ trường hợp nào sau đây được chở tối đa hai người?",
+    "options": {
+      "A": "Chở bạn bè đi chơi",
+      "B": "Chở trẻ em dưới 12 tuổi",
+      "C": "Chở hàng cồng kềnh",
+      "D": "Chở người đã uống rượu bia"
+    },
+    "answer": "B",
+    "explain": "Căn cứ: Điều 33 khoản 1 điểm c Luật 36/2024/QH15."
+  },
+  {
+    "id": "q3",
+    "question": "Người lái xe và người được chở trên xe mô tô hai bánh phải đội mũ bảo hiểm như thế nào?",
+    "options": {
+      "A": "Đội mũ bất kỳ loại nào",
+      "B": "Đội mũ theo đúng quy chuẩn kỹ thuật quốc gia và cài quai đúng quy cách",
+      "C": "Chỉ người lái xe phải đội mũ",
+      "D": "Chỉ đội mũ khi đi đường cao tốc"
+    },
+    "answer": "B",
+    "explain": "Căn cứ: Điều 33 khoản 2 Luật 36/2024/QH15."
+  },
+  {
+    "id": "q4",
+    "question": "Hành vi nào sau đây bị cấm theo Điều 9 Luật 36/2024/QH15?",
+    "options": {
+      "A": "Dùng tay cầm và sử dụng điện thoại khi điều khiển phương tiện đang di chuyển",
+      "B": "Sử dụng thiết bị đàm thoại rảnh tay hợp pháp",
+      "C": "Nghe thông báo giao thông từ đài phát thanh",
+      "D": "Xem bản đồ khi đã dừng xe đúng nơi quy định"
+    },
+    "answer": "A",
+    "explain": "Căn cứ: Điều 9 khoản 6 Luật 36/2024/QH15."
+  },
+  {
+    "id": "q5",
+    "question": "Thời hiệu xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ theo Nghị định 168/2024/NĐ-CP là bao lâu?",
+    "options": {
+      "A": "06 tháng",
+      "B": "01 năm",
+      "C": "02 năm",
+      "D": "05 năm"
+    },
+    "answer": "B",
+    "explain": "Căn cứ: Điều 4 khoản 1 Nghị định 168/2024/NĐ-CP."
+  },
+  {
+    "id": "q6",
+    "question": "Theo Nghị định 238/2026/NĐ-CP (sửa đổi Điều 6 Nghị định 168/2024), chở trẻ em nào sau đây ngồi cùng hàng ghế với người lái xe ô tô là hành vi bị xử phạt (trừ xe ô tô chỉ có một hàng ghế)?",
+    "options": {
+      "A": "Trẻ em dưới 10 tuổi và chiều cao dưới 1,35 mét",
+      "B": "Trẻ em dưới 12 tuổi và chiều cao dưới 1,5 mét",
+      "C": "Trẻ em dưới 6 tuổi bất kể chiều cao",
+      "D": "Mọi trẻ em dưới 16 tuổi"
+    },
+    "answer": "A",
+    "explain": "Căn cứ: Điều 2 Nghị định 238/2026/NĐ-CP sửa đổi điểm m khoản 3 Điều 6 Nghị định 168/2024/NĐ-CP."
+  },
+  {
+    "id": "q7",
+    "question": "Nghị định 238/2026/NĐ-CP sửa đổi, bổ sung Nghị định 168/2024/NĐ-CP có hiệu lực từ ngày nào?",
+    "options": {
+      "A": "01/01/2025",
+      "B": "01/03/2026",
+      "C": "15/08/2026",
+      "D": "01/01/2027"
+    },
+    "answer": "C",
+    "explain": "Căn cứ: Điều 20 khoản 1 Nghị định 238/2026/NĐ-CP."
+  },
+  {
+    "id": "q8",
+    "question": "Theo Điều 9 Luật 36/2024/QH15, hành vi nào sau đây bị nghiêm cấm?",
+    "options": {
+      "A": "Điều khiển xe cơ giới tham gia giao thông không có giấy phép lái xe theo quy định",
+      "B": "Điều khiển xe có giấy phép lái xe hợp lệ",
+      "C": "Mang theo giấy tờ xe khi đi đường",
+      "D": "Chấp hành hiệu lệnh của người điều khiển giao thông"
+    },
+    "answer": "A",
+    "explain": "Căn cứ: Điều 9 khoản 1 Luật 36/2024/QH15."
+  }
+]
