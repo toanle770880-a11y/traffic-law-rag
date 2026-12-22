@@ -132,19 +132,66 @@ def answer(question: str, history: list | None = None):
     return {"answer": resp.text, "sources": sources_of(hits)}
 
 
+VISION_SYSTEM = (
+    "Bạn là trợ lý nhận diện báo hiệu đường bộ Việt Nam theo QCVN 41:2024/BGTVT. "
+    "Trả lời ngắn gọn, đúng trọng tâm theo đúng 3 dòng sau, không lan man quy định khung "
+    "(hiệu lực, phạm vi chung) trừ khi người dùng hỏi rõ:\n"
+    "- Biển báo: <Mã biển - Tên chính xác> (chỉ chốt 1 biển khớp nhất, không gộp 'hoặc' ở dòng đầu).\n"
+    "- Ý nghĩa: <1 câu nêu điều cấm/chỉ dẫn trực tiếp>.\n"
+    "- Lưu ý: <1 câu ngắn về đối tượng áp dụng hoặc mức phạt nếu có trong ngữ cảnh; "
+    "không có thì ghi 'Không có trong ngữ cảnh'>."
+)
+
+
 def analyze_image(image_bytes: bytes, mime: str, note: str = ""):
     img = types.Part.from_bytes(data=image_bytes, mime_type=mime)
-    desc = (client().models.generate_content(model=GEMINI_MODEL, contents=[
-        img, "Mô tả ngắn gọn (1-2 câu) biển báo hoặc tình huống giao thông trong ảnh. "
-             "Nếu ảnh quá mờ/thiếu sáng không đọc được, trả lời đúng một từ: KHONG_RO."]).text or "").strip()
+    desc = (
+        client()
+        .models.generate_content(
+            model=GEMINI_MODEL,
+            contents=[
+                img,
+                "Mô tả ngắn gọn (1-2 câu) biển báo hoặc tình huống giao thông trong ảnh. "
+                "Nếu ảnh quá mờ/thiếu sáng không đọc được, trả lời đúng một từ: KHONG_RO.",
+            ],
+        )
+        .text
+        or ""
+    ).strip()
     if "KHONG_RO" in desc or not desc:
-        return {"answer": "Ảnh chưa đủ rõ để phân tích. Bạn hãy tải ảnh sáng và nét hơn.", "sources": [], "description": ""}
-    hits = expand_amendments(retrieve(desc + " " + note))
-    prompt = (f"Mô tả ảnh: {desc}\nGhi chú người dùng: {note}\n\nNGỮ CẢNH LUẬT:\n{format_context(hits)}\n\n"
-              "Hãy giải thích ý nghĩa biển báo/tình huống trong ảnh và nêu quy định liên quan trong ngữ cảnh. "
-              "Chỉ là phân tích tham khảo từ một ảnh tĩnh, không kết luận vi phạm. "
-              "Nếu ngữ cảnh không có quy định liên quan, hãy nói rõ chưa đủ căn cứ.")
+        return {
+            "answer": "Ảnh chưa đủ rõ để phân tích. Bạn hãy tải ảnh sáng và nét hơn.",
+            "sources": [],
+            "description": "",
+        }
+
+    note_clean = (note or "").strip()
+    ask_detail = any(k in note_clean.lower() for k in ("phạt", "hiệu lực", "phạm vi", "mức tiền", "điều khoản"))
+
+    query = f"{desc} {note_clean}".strip()
+    hits = expand_amendments(retrieve(query))
+    top_hits = hits if ask_detail else hits[:3]
+
+    active_system = SYSTEM if ask_detail else VISION_SYSTEM
+    prompt = (
+        f"Mô tả ảnh: {desc}\n"
+        f"Ghi chú người dùng: {note_clean or 'biển gì đây'}\n\n"
+        f"NGỮ CẢNH LUẬT:\n{format_context(top_hits)}\n\n"
+        + (
+            "Hãy giải thích ý nghĩa biển báo/tình huống trong ảnh và nêu quy định liên quan trong ngữ cảnh. "
+            if ask_detail
+            else "Hãy trả lời đúng trọng tâm tên/mã biển và ý nghĩa theo cấu trúc 3 dòng đã quy định. "
+        )
+        + "Chỉ là phân tích tham khảo từ một ảnh tĩnh, không kết luận vi phạm. "
+        "Nếu ngữ cảnh không có quy định liên quan, hãy nói rõ chưa đủ căn cứ."
+    )
+
     resp = client().models.generate_content(
-        model=GEMINI_MODEL, contents=[img, prompt],
-        config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0.2))
-    return {"answer": resp.text, "sources": sources_of(hits), "description": desc}
+        model=GEMINI_MODEL,
+        contents=[img, prompt],
+        config=types.GenerateContentConfig(
+            system_instruction=active_system,
+            temperature=0.2,
+        ),
+    )
+    return {"answer": resp.text, "sources": sources_of(top_hits), "description": desc}
